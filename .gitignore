@@ -1,6 +1,7 @@
 # Talos / Kubernetes: ignore everything generated, commit only what's listed
 talos/*
 !talos/schematic.yaml
+!talos/patches/
 kubeconfig*
 talosconfig*
 secrets.yaml

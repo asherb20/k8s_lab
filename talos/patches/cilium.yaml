@@ -1,0 +1,7 @@
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false # Cilium replaces kube-proxy
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete # stop Talos from deploying Flannel

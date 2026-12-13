@@ -1,0 +1,4 @@
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  $patch: delete # single-node cluster: allow workloads on the control plane
