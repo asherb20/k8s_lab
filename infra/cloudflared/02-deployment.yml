@@ -32,7 +32,7 @@ spec:
             name: cloudflared-config
         - name: creds
           secret:
-            secretName: tunnel-credentials
+            secretName: tunnel-credentials # pragma: allowlist secret
             defaultMode: 0400
       containers:
         - name: cloudflared
