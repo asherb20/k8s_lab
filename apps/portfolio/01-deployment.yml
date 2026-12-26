@@ -5,6 +5,7 @@ metadata:
   name: portfolio-deployment
   labels:
     app: portfolio
+    managed-by: argocd
 spec:
   replicas: 2
   selector:
