@@ -1,0 +1,7 @@
+dex:
+  enabled: false  # no SSO; local admin suffices for this lab
+notifications:
+  enabled: false
+configs:
+  params:
+    server.insecure: false  # keep the server's self-signed TLS; use port-forward
