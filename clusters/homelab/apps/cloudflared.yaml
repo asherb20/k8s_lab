@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com/asher20/k8s_lab.git
+    repoURL: git@github.com:asherb20/k8s_lab.git
     targetRevision: main
     path: infra/cloudflared
   destination:
