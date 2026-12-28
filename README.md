@@ -5,7 +5,8 @@ A single-node Kubernetes cluster on [Talos Linux](https://www.talos.dev/), with 
 | Path | What it holds |
 |---|---|
 | `talos/` | Talos schematic and machine config patches (generated configs are gitignored) |
-| `infra/` | Cilium, Argo CD, cloudflared and the `sops` namespace |
+| `infra/` | Cilium, Argo CD and the `sops` namespace |
+| `platform/` | cloudflared base and overlays |
 | `apps/` | Applications |
 | `clusters/homelab/` | Argo CD root app and the Applications it manages |
 | `Makefile` | Pinned versions and the Argo CD install |
