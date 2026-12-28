@@ -7,3 +7,8 @@ talosconfig*
 secrets.yaml
 .env
 .venv/
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars
