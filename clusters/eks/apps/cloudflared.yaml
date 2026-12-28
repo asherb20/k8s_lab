@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudflared
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:asherb20/k8s_lab.git
+    targetRevision: main
+    path: platform/cloudflared/overlays/eks
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudflared
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry: # cloudflared can sync before the SOPS operator has installed the SopsSecret CRD. Gives it time to recover without a manual sync.
+      limit: 10
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m
