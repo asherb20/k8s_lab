@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: git@github.com:asherb20/k8s_lab.git
     targetRevision: main
-    path: infra/cloudflared
+    path: platform/cloudflared/overlays/homelab
   destination:
     server: https://kubernetes.default.svc
     namespace: cloudflared
