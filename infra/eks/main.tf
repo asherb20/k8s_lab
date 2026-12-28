@@ -4,7 +4,6 @@ terraform {
     aws = { source = "hashicorp/aws", version = "~> 6.0" }
   }
   backend "s3" {
-    bucket       = "REPLACE-tfstate"
     key          = "eks/terraform.tfstate"
     region       = "us-east-2"
     encrypt      = true
