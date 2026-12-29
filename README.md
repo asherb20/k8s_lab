@@ -5,10 +5,12 @@ A single-node Kubernetes cluster on [Talos Linux](https://www.talos.dev/), with 
 | Path | What it holds |
 |---|---|
 | `talos/` | Talos schematic and machine config patches (generated configs are gitignored) |
-| `infra/` | Cilium, Argo CD and the `sops` namespace |
+| `infra/` | Cilium, Argo CD, the `sops` namespace, and Terraform for AWS (`bootstrap/`, `eks/`) |
 | `platform/` | cloudflared base and overlays |
 | `apps/` | Applications |
 | `clusters/homelab/` | Argo CD root app and the Applications it manages |
+| `clusters/eks/` | Same as above but for temporary EKS cluster |
+| `.github/workflows/` | Automatic EKS teardown |
 | `Makefile` | Pinned versions and the Argo CD install |
 
 ## Rebuild from scratch
@@ -99,3 +101,18 @@ curl -sI https://asherinthecloud.com | head -1   # expect 200
 ```
 
 A rebuild also creates a new Argo CD admin password. Log in, change it, then delete `argocd-initial-admin-secret`.
+
+## Temporary EKS cluster
+
+The same apps also run on Amazon EKS, from the same repo, at `https://eks.asherinthecloud.com`. The cluster only exists while it's in use.
+
+**You need:** `terraform`, the AWS CLI with an admin SSO profile named `k8s-lab-admin`, and the age and deploy keys listed above. `infra/bootstrap` is applied once and stays up. It holds the state bucket, a budget alert and the teardown role.
+
+```bash
+aws sso login --profile k8s-lab-admin
+make eks-up      # create the cluster, install Argo CD, deploy the apps
+kubectl --kubeconfig ~/.kube/k8s-lab-eks.yaml -n argocd get applications
+make eks-down    # destroy it and check for leftovers
+```
+
+As a safety net, the `eks-teardown` workflow runs hourly and destroys any cluster older than 3 hours. It signs in to AWS through GitHub OIDC, so no AWS keys are stored, and its role can delete the cluster but not create one.
