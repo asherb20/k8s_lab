@@ -11,7 +11,7 @@ A single-node Kubernetes cluster on [Talos Linux](https://www.talos.dev/), with 
 | `clusters/homelab/` | Argo CD root app and the Applications it manages |
 | `clusters/eks/` | Same as above but for temporary EKS cluster |
 | `.github/workflows/` | Automatic EKS teardown |
-| `Makefile` | Pinned versions and the Argo CD install |
+| `Makefile` | Pinned versions, Argo CD install, and `eks-*` targets |
 
 ## Rebuild from scratch
 
