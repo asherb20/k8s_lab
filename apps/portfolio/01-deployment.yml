@@ -30,7 +30,7 @@ spec:
           emptyDir: {}
       containers:
         - name: portfolio
-          image: ghcr.io/asherb20/portfolio:v1.0.0@sha256:bfcf89f3c0cac673d1fddc880bd32746f02418cf272482eb80123ea865fea470
+          image: ghcr.io/asherb20/portfolio:latest@sha256:b6da164a3d76a14cd466268841c2c4c0446548f9808b3f4282986faff2990ef3
           ports:
             - containerPort: 8080
           resources:
